@@ -6,7 +6,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-const LED_PINS: [u8; 3] = [17, 27, 22];
+const LED_PINS: [u8; 5] = [17, 27, 22, 10, 9];
 const FREQUENCY: f64 = 100.0;
 
 fn main() -> std::result::Result<(), Box<dyn Error>> {
