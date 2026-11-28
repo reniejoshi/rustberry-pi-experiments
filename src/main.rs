@@ -8,12 +8,12 @@ const DUTY_CYCLE: f64 = 0.5;
 fn main() -> std::result::Result<(), Box<dyn Error>> {
     let gpio = Gpio::new()?;
 
-    let leds: Vec<OutputPin> = LED_PINS
+    let mut leds: Vec<OutputPin> = LED_PINS
         .iter()
         .map(|&pin| Ok(gpio.get(pin)?.into_output()))
         .collect::<Result<Vec<_>>>()?;
 
-    for mut led in leds {
+    for led in &mut leds {
         led.set_pwm_frequency(FREQUENCY, DUTY_CYCLE)?;
     }
 
