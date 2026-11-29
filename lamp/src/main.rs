@@ -41,8 +41,8 @@ fn run_mood_lamp(mut leds: Vec<OutputPin>) -> std::result::Result<(), Box<dyn Er
 }
 
 fn run_dome_lamp(mut leds: Vec<OutputPin>) -> std::result::Result<(), Box<dyn Error>> {
-    for (index, led) in leds.iter_mut().enumerate() {
-        led.set_pwm_frequency(FREQUENCY, 1.0);
+    for (_index, led) in leds.iter_mut().enumerate() {
+        led.set_pwm_frequency(FREQUENCY, 1.0)?;
     }
 
     sleep(Duration::from_secs(5));
