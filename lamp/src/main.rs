@@ -1,5 +1,6 @@
 use rppal::gpio::{Gpio, OutputPin, Result};
 use std::{
+    env::args,
     error::Error,
     f64::consts::PI,
     thread::sleep,
@@ -18,8 +19,16 @@ fn main() -> std::result::Result<(), Box<dyn Error>> {
         .map(|&pin| Ok(gpio.get(pin)?.into_output()))
         .collect::<Result<Vec<_>>>()?;
 
-    // run_mood_lamp(leds)?;
-    run_dome_lamp(leds)?;
+    let args: Vec<String> = args().collect();
+    if args.len() > 1 {
+        if args[1] == "mood" {
+            println!("Running mood lamp ...");
+            run_mood_lamp(leds)?;
+        } else if args[1] == "dome" {
+            println!("Running dome lamp ...");
+            run_dome_lamp(leds)?;
+        }
+    }
 
     Ok(())
 }
