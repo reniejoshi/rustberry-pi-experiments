@@ -12,7 +12,5 @@ Monorepo for Raspberry Pi 3b projects in Rust
 <summary>Lamp</summary>
 Mood and dome LED display
 <br>
-
-![Mood lamp demo](docs/mood-lamp.gif)
-
+<img src="docs/mood-lamp-demo.gif" alt="Mood lamp demo" width="250" />
 </details>
